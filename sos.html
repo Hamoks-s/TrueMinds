@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SOS – dyaz</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="sos-page">
+  <header class="site-header">
+    <a class="logo" href="/"><span class="logo-mark" data-icon="pin"></span>dyaz</a>
+  </header>
+
+  <main class="sos-main">
+    <p class="sos-person fade-up"><strong id="person-name"></strong>Zariadenie č. <span id="device-id"></span></p>
+
+    <section class="sos-ready" id="sos-ready">
+      <div class="sos-button-wrap fade-up delay-1">
+        <span class="sos-ring"></span>
+        <span class="sos-ring second"></span>
+        <button class="sos-button" type="button" id="sos-button" aria-label="Privolať pomoc">SOS</button>
+      </div>
+      <p class="sos-hint fade-up delay-2">Stlačte tlačidlo, ak potrebujete pomoc. Záchranári uvidia vašu polohu a váš profil.</p>
+    </section>
+
+    <section class="status-card hidden" id="sos-status" aria-live="polite"></section>
+  </main>
+
+  <footer class="site-footer">
+    <button class="link-button" type="button" id="forget-device">Odhlásiť toto zariadenie</button>
+  </footer>
+
+  <div class="modal-backdrop" id="confirm-modal">
+    <div class="modal modal-center" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+      <span class="modal-icon" data-icon="alert"></span>
+      <h2 id="confirm-title">Naozaj privolať pomoc?</h2>
+      <p>Vašu polohu a čas odošleme záchranárom vo vašom kraji.</p>
+      <div class="modal-actions">
+        <button class="button button-secondary" type="button" id="confirm-cancel">Zrušiť</button>
+        <button class="button button-danger" type="button" id="confirm-send">Áno, poslať SOS</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/shared.js"></script>
+  <script src="/js/sos.js"></script>
+</body>
+</html>

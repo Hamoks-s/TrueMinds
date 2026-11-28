@@ -1,11 +1,70 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sk">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TrueMinds</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>dyaz – pomoc aj tam, kde signál končí</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/css/style.css">
 </head>
-<body>
-    <h1>TrueMinds</h1>
+<body class="home-page">
+  <header class="site-header">
+    <a class="logo" href="/"><span class="logo-mark" data-icon="pin"></span>dyaz</a>
+  </header>
+
+  <main class="hero">
+    <span class="pill fade-up"><span data-icon="signal"></span>Pomoc aj tam, kde signál končí</span>
+    <h1 class="fade-up delay-1">Záchrana pre ľudí, ktorí sa pri povodni <span>nedokážu evakuovať sami</span>.</h1>
+    <p class="hero-text fade-up delay-2">Náramok s tlačidlom SOS pošle polohu cez Wi-Fi, SMS alebo satelit. Záchranári hneď vidia, kto potrebuje pomoc a akú.</p>
+
+    <div class="choices fade-up delay-3">
+      <button class="choice" type="button" id="open-login">
+        <span class="choice-icon" data-icon="map"></span>
+        <span class="choice-title">Mapa záchranárov</span>
+        <span class="choice-text">Pre hasičov a záchranné zložky. Zobrazí ľudí vo vašom kraji.</span>
+        <span class="choice-link">Prihlásiť sa <span data-icon="arrowRight"></span></span>
+      </button>
+
+      <a class="choice" href="/register">
+        <span class="choice-icon red" data-icon="userPlus"></span>
+        <span class="choice-title">Registrácia</span>
+        <span class="choice-text">Vytvorte si profil a získajte vlastné SOS tlačidlo.</span>
+        <span class="choice-link">Zaregistrovať sa <span data-icon="arrowRight"></span></span>
+      </a>
+    </div>
+  </main>
+
+  <footer class="site-footer">Prototyp projektu dyaz · všetky zobrazené údaje sú vymyslené</footer>
+
+  <div class="modal-backdrop" id="login-modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="login-title">
+      <div class="modal-header">
+        <div>
+          <h2 id="login-title">Prihlásenie záchranára</h2>
+          <p>Účet vám pridelí koordinátor zásahu.</p>
+        </div>
+        <button class="button button-ghost button-icon" type="button" id="close-login" aria-label="Zavrieť"><span data-icon="close"></span></button>
+      </div>
+
+      <form id="login-form">
+        <div class="field">
+          <label for="username">Používateľské meno</label>
+          <input class="input" id="username" name="username" autocomplete="username" maxlength="50" required>
+        </div>
+        <div class="field">
+          <label for="password">Heslo</label>
+          <input class="input" id="password" name="password" type="password" autocomplete="current-password" maxlength="200" required>
+        </div>
+        <p class="form-error" id="login-error"></p>
+        <button class="button button-primary button-block" type="submit" id="login-button"><span data-icon="lock"></span>Prihlásiť sa</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/shared.js"></script>
+  <script src="/js/index.js"></script>
 </body>
 </html>

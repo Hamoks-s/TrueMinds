@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registrácia – dyaz</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="/"><span class="logo-mark" data-icon="pin"></span>dyaz</a>
+    <a class="header-link" href="/"><span data-icon="arrowLeft"></span>Späť</a>
+  </header>
+
+  <main class="page">
+    <div class="page-title fade-up">
+      <h1>Registrácia</h1>
+      <p>Vyplňte profil raz a záchranári budú pri SOS presne vedieť, ako vám pomôcť.</p>
+    </div>
+
+    <div class="notice hidden fade-up" id="already-registered">
+      <span data-icon="info"></span>
+      <span>Toto zariadenie je už zaregistrované.</span>
+      <a href="/sos">Prejsť na SOS</a>
+    </div>
+
+    <form class="form-card fade-up delay-1" id="register-form" novalidate>
+      <section class="form-section">
+        <h2><span class="section-number">1</span>O vás</h2>
+        <div class="form-grid">
+          <div class="field full">
+            <label for="full-name">Meno a priezvisko</label>
+            <input class="input" id="full-name" name="fullName" autocomplete="name" maxlength="100" required>
+          </div>
+          <div class="field">
+            <label for="age">Vek</label>
+            <input class="input" id="age" name="age" type="number" min="0" max="120" inputmode="numeric" required>
+          </div>
+          <div class="field">
+            <label for="disability">Typ postihnutia</label>
+            <select class="input" id="disability" name="disability" required>
+              <option value="">Vyberte…</option>
+              <option>Vozíčkar</option>
+              <option>Obmedzená pohyblivosť</option>
+              <option>Zrakové postihnutie</option>
+              <option>Sluchové postihnutie</option>
+              <option>Kognitívne postihnutie</option>
+              <option>Ležiaci pacient</option>
+              <option>Iné</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="needs">Čo by mali záchranári vedieť</label>
+            <textarea class="input" id="needs" name="needs" maxlength="500" placeholder="Napr. elektrický vozík, potrebujem 2 ľudí, mám psa…"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <h2><span class="section-number">2</span>Bývanie</h2>
+        <div class="form-grid">
+          <div class="field full">
+            <span class="field-label">Bývam v</span>
+            <div class="segmented">
+              <label><input type="radio" name="housing" value="dom" checked><span><span data-icon="home"></span>Rodinnom dome</span></label>
+              <label><input type="radio" name="housing" value="byt"><span><span data-icon="stairs"></span>Byte</span></label>
+            </div>
+          </div>
+          <div class="field full">
+            <label for="house-address">Adresa</label>
+            <input class="input" id="house-address" name="houseAddress" autocomplete="street-address" maxlength="255" placeholder="Ulica a číslo, obec" required>
+          </div>
+          <div class="field">
+            <label for="floor">Poschodie</label>
+            <input class="input" id="floor" name="floor" type="number" min="-2" max="60" value="0" inputmode="numeric" required>
+          </div>
+          <div class="field">
+            <label for="kraj">Kraj</label>
+            <select class="input" id="kraj" name="kraj" required>
+              <option value="">Vyberte…</option>
+              <option>Bratislavský</option>
+              <option>Trnavský</option>
+              <option>Trenčiansky</option>
+              <option>Nitriansky</option>
+              <option>Žilinský</option>
+              <option>Banskobystrický</option>
+              <option>Prešovský</option>
+              <option>Košický</option>
+            </select>
+          </div>
+          <label class="switch-row full" id="lift-row">
+            <span><strong>V dome je výťah</strong><small>Funkčný výťah, ktorý zvyčajne používate</small></span>
+            <span class="switch"><input type="checkbox" name="lift"><span class="switch-track"></span></span>
+          </label>
+          <label class="switch-row full">
+            <span><strong>Zvládnem schody</strong><small>Aj s pomocou inej osoby</small></span>
+            <span class="switch"><input type="checkbox" name="stairs"><span class="switch-track"></span></span>
+          </label>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <h2><span class="section-number">3</span>Kontaktná osoba</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label for="contact-name">Meno a vzťah</label>
+            <input class="input" id="contact-name" name="contactName" maxlength="100" placeholder="Napr. Peter Kováč (syn)" required>
+          </div>
+          <div class="field">
+            <label for="contact-phone">Telefón</label>
+            <input class="input" id="contact-phone" name="contactPhone" type="tel" autocomplete="tel" maxlength="25" placeholder="+421 900 000 000" required>
+          </div>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <h2><span class="section-number">4</span>Poloha domova</h2>
+        <div class="location-box">
+          <div class="location-status" id="location-status"><span data-icon="pin"></span><span>Poloha zatiaľ nie je zdieľaná.</span></div>
+          <button class="button button-secondary" type="button" id="location-button"><span data-icon="locate"></span><span id="location-button-text">Zdieľať polohu</span></button>
+        </div>
+      </section>
+
+      <div class="form-footer">
+        <p class="form-error" id="form-error"></p>
+        <button class="button button-primary button-block" type="submit" id="submit-button">Zaregistrovať sa<span data-icon="arrowRight"></span></button>
+        <p class="form-hint">Prototyp – zadávajte len vymyslené údaje.</p>
+      </div>
+    </form>
+  </main>
+
+  <script src="/js/shared.js"></script>
+  <script src="/js/register.js"></script>
+</body>
+</html>
