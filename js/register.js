@@ -7,13 +7,27 @@ const locationButton = document.getElementById('location-button');
 const locationButtonText = document.getElementById('location-button-text');
 const locationStatus = document.getElementById('location-status');
 
+const KRAJ_CENTERS = {
+  'Bratislavský': [48.1486, 17.1077],
+  'Trnavský': [48.3774, 17.5872],
+  'Trenčiansky': [48.8945, 18.0444],
+  'Nitriansky': [48.3061, 18.0764],
+  'Žilinský': [49.2231, 18.7394],
+  'Banskobystrický': [48.7363, 19.1462],
+  'Prešovský': [48.9984, 21.2339],
+  'Košický': [48.7164, 21.2611],
+};
+const SLOVAKIA_CENTER = [48.7, 19.5];
+
 let homeLocation = null;
+let homeMarker = null;
 
 if (loadSavedDevice()) {
   document.getElementById('already-registered').classList.remove('hidden');
 }
 
-// The lift question only makes sense for apartments.
+// ---------- Lift question (only for apartments) ----------
+
 function updateLiftVisibility() {
   const livesInApartment = fields.housing.value === 'byt';
   liftRow.classList.toggle('hidden', !livesInApartment);
@@ -27,15 +41,58 @@ form.querySelectorAll('input[name="housing"]').forEach((radio) => {
 });
 updateLiftVisibility();
 
+// ---------- Location picker map ----------
+
+const pickerMap = L.map('location-picker').setView(SLOVAKIA_CENTER, 7);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '&copy; OpenStreetMap contributors',
+  maxZoom: 19,
+}).addTo(pickerMap);
+
+const homeIcon = L.divIcon({
+  className: 'pin-wrapper',
+  html: '<div class="home-pin"></div>',
+  iconSize: [32, 32],
+  iconAnchor: [16, 16],
+});
+
 function showLocationStatus(text, kind) {
   const iconName = { success: 'check', error: 'alert', waiting: 'locate' }[kind];
   locationStatus.className = `location-status ${kind}`;
   locationStatus.innerHTML = `${icon(iconName)}<span>${escapeHtml(text)}</span>`;
 }
 
+function setHomeLocation(lat, lon) {
+  homeLocation = { lat, lon };
+
+  if (homeMarker) {
+    homeMarker.setLatLng([lat, lon]);
+  } else {
+    homeMarker = L.marker([lat, lon], { icon: homeIcon, draggable: true }).addTo(pickerMap);
+    homeMarker.on('dragend', () => {
+      const position = homeMarker.getLatLng();
+      setHomeLocation(position.lat, position.lng);
+    });
+  }
+
+  showLocationStatus(`Poloha vybraná (${lat.toFixed(5)}, ${lon.toFixed(5)})`, 'success');
+}
+
+pickerMap.on('click', (event) => {
+  setHomeLocation(event.latlng.lat, event.latlng.lng);
+});
+
+// Choosing a kraj moves the map there, so it's easier to find your home.
+fields.kraj.addEventListener('change', () => {
+  const center = KRAJ_CENTERS[fields.kraj.value];
+  if (center && !homeLocation) {
+    pickerMap.flyTo(center, 11, { duration: 0.8 });
+  }
+});
+
 locationButton.addEventListener('click', () => {
   if (!navigator.geolocation) {
-    showLocationStatus('Váš prehliadač nevie zistiť polohu.', 'error');
+    showLocationStatus('Váš prehliadač nevie zistiť polohu. Vyberte ju na mape.', 'error');
     return;
   }
 
@@ -44,28 +101,29 @@ locationButton.addEventListener('click', () => {
 
   navigator.geolocation.getCurrentPosition(
     (position) => {
-      homeLocation = {
-        lat: position.coords.latitude,
-        lon: position.coords.longitude,
-      };
-      showLocationStatus(`Poloha uložená (${homeLocation.lat.toFixed(5)}, ${homeLocation.lon.toFixed(5)})`, 'success');
+      const lat = position.coords.latitude;
+      const lon = position.coords.longitude;
+      setHomeLocation(lat, lon);
+      pickerMap.flyTo([lat, lon], 16, { duration: 0.8 });
       locationButtonText.textContent = 'Zistiť znova';
       locationButton.disabled = false;
     },
     () => {
-      showLocationStatus('Polohu sa nepodarilo zistiť. Povoľte prístup k polohe v prehliadači.', 'error');
+      showLocationStatus('Polohu sa nepodarilo zistiť. Vyberte ju kliknutím na mapu.', 'error');
       locationButton.disabled = false;
     },
     { enableHighAccuracy: true, timeout: 15000 }
   );
 });
 
+// ---------- Sending the form ----------
+
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
   formError.textContent = '';
 
   if (!homeLocation) {
-    formError.textContent = 'Najprv zdieľajte svoju polohu (krok 4).';
+    formError.textContent = 'Vyberte polohu domova na mape (krok 4).';
     return;
   }
 

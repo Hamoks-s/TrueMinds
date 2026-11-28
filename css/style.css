@@ -1806,3 +1806,43 @@ textarea.input {
     transition-duration: 0.01ms !important;
   }
 }
+
+.section-hint {
+  margin: -6px 0 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.location-picker {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+  height: 340px;
+  margin-bottom: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #eef1f5;
+}
+
+.location-picker.leaflet-container {
+  cursor: crosshair;
+}
+
+.home-pin {
+  width: 24px;
+  height: 24px;
+  border: 4px solid var(--white);
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 0 6px rgba(47, 91, 234, 0.25), 0 4px 10px rgba(11, 27, 51, 0.35);
+  cursor: grab;
+  animation: pop 0.35s var(--ease) both;
+}
+
+@media (max-width: 700px) {
+  .location-picker {
+    height: 280px;
+  }
+}
