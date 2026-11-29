@@ -1,13 +1,12 @@
 const loginModal = document.getElementById('login-modal');
 const loginForm = document.getElementById('login-form');
-const usernameInput = document.getElementById('username');
-const passwordInput = document.getElementById('password');
+const krajSelect = document.getElementById('kraj');
 const loginError = document.getElementById('login-error');
 const loginButton = document.getElementById('login-button');
 
 function openLogin() {
   loginModal.classList.add('visible');
-  usernameInput.focus();
+  krajSelect.focus();
 }
 
 function closeLogin() {
@@ -31,20 +30,17 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
+// Demo login: no password, the visitor only picks a kraj.
 loginForm.addEventListener('submit', async (event) => {
   event.preventDefault();
   loginError.textContent = '';
   loginButton.disabled = true;
 
   try {
-    await postJson('/api/login', {
-      username: usernameInput.value,
-      password: passwordInput.value,
-    });
+    await postJson('/api/login', { kraj: krajSelect.value });
     window.location.href = '/map';
   } catch (error) {
     loginError.textContent = error.message;
-    passwordInput.value = '';
     loginButton.disabled = false;
   }
 });

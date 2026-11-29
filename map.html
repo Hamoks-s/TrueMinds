@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mapa záchranárov – dyaz</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+  <link rel="stylesheet" href="/css/style.css?v=3">
+</head>
+<body class="map-page">
+  <div class="demo-banner" role="note">
+    <span data-icon="info"></span>
+    <span class="demo-banner-message"><strong>Prototyp</strong> – nie je to skutočná záchranná služba. V núdzi volajte 112.<span class="hide-on-mobile"> · Prototype, not a real emergency service.</span></span>
+    <button class="demo-banner-reset" type="button" id="demo-reset">Obnoviť<span class="hide-on-mobile"> demo</span></button>
+  </div>
+  <header class="site-header">
+    <a class="logo" href="/map"><span class="logo-mark" data-icon="pin"></span>dyaz</a>
+    <div class="header-actions">
+      <span class="kraj-chip hide-on-mobile"><span data-icon="pin"></span><span id="kraj-name"></span></span>
+      <button class="button button-secondary button-flood" type="button" id="flood-button" aria-label="Simulovať povodeň">
+        <span data-icon="waves"></span><span class="hide-on-mobile" id="flood-button-text">Simulovať povodeň</span>
+      </button>
+      <div class="user-chip hide-on-mobile"><span class="avatar" id="user-initials"></span><span id="user-name"></span></div>
+      <button class="button button-ghost button-icon" type="button" id="logout-button" aria-label="Odhlásiť sa"><span data-icon="logout"></span></button>
+    </div>
+  </header>
+
+  <div class="map-layout" id="map-layout">
+    <aside class="people-list">
+      <div class="list-top">
+        <div class="search">
+          <span data-icon="search"></span>
+          <input class="input" id="search" type="search" placeholder="Hľadať meno, ulicu, postihnutie" autocomplete="off">
+        </div>
+        <p class="list-origin" id="list-origin"></p>
+      </div>
+      <div class="list-body" id="list-body"></div>
+    </aside>
+
+    <div class="map-area">
+      <div id="map"></div>
+      <div class="map-dim" id="map-dim"></div>
+      <div class="legend">
+        <span><span class="status-dot sos"></span>SOS</span>
+        <span><span class="status-dot preventive"></span>Ohrozený</span>
+        <span><span class="status-dot needhelp"></span>Potrebuje pomoc</span>
+        <span><span class="status-dot safe"></span>V bezpečí</span>
+        <span><span class="status-dot helping"></span>Pomoc prebieha</span>
+        <span><span class="status-dot helped"></span>Zachránený</span>
+        <span><span class="status-dot"></span>Registrovaný</span>
+      </div>
+      <button class="nearest-card hidden" type="button" id="nearest-card"></button>
+    </div>
+
+    <aside class="panel" id="panel">
+      <div class="panel-content" id="panel-content"></div>
+    </aside>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+  <script src="/js/demo-data.js?v=3"></script>
+  <script src="/js/demo-backend.js?v=3"></script>
+  <script src="/js/shared.js?v=3"></script>
+  <script src="/js/map.js?v=3"></script>
+</body>
+</html>

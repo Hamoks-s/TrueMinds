@@ -54,35 +54,11 @@ function escapeHtml(value) {
     .replaceAll("'", '&#39;');
 }
 
+// Static demo: there is no server. demo-backend.js answers every request
+// with the same data the real backend returned, and errors work the same way
+// (error.message and error.status).
 async function sendRequest(method, url, body) {
-  const options = { method, headers: {} };
-  if (body !== undefined) {
-    options.headers['Content-Type'] = 'application/json';
-    options.body = JSON.stringify(body);
-  }
-
-  let response;
-  try {
-    response = await fetch(url, options);
-  } catch (networkError) {
-    const error = new Error('Server je nedostupný. Skontrolujte pripojenie.');
-    error.status = 0;
-    throw error;
-  }
-
-  let data = {};
-  try {
-    data = await response.json();
-  } catch (notJson) {
-    data = {};
-  }
-
-  if (!response.ok) {
-    const error = new Error(data.error || 'Niečo sa pokazilo. Skúste to znova.');
-    error.status = response.status;
-    throw error;
-  }
-  return data;
+  return demoBackend.handle(method, url, body);
 }
 
 function getJson(url) {

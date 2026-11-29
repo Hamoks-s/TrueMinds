@@ -3,16 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>dyaZ</title>
+  <title>dyaz – pomoc aj tam, kde signál končí</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/style.css?v=3">
 </head>
 <body class="home-page">
+  <div class="demo-banner" role="note">
+    <span data-icon="info"></span>
+    <span class="demo-banner-message"><strong>Prototyp</strong> – nie je to skutočná záchranná služba. V núdzi volajte 112.<span class="hide-on-mobile"> · Prototype, not a real emergency service.</span></span>
+    <button class="demo-banner-reset" type="button" id="demo-reset">Obnoviť<span class="hide-on-mobile"> demo</span></button>
+  </div>
   <header class="site-header">
-    <a class="logo" href="/"><span class="logo-mark" data-icon="pin"></span>dyaZ</a>
+    <a class="logo" href="/"><span class="logo-mark" data-icon="pin"></span>dyaz</a>
   </header>
 
   <main class="hero">
@@ -25,7 +30,7 @@
         <span class="choice-icon" data-icon="map"></span>
         <span class="choice-title">Mapa záchranárov</span>
         <span class="choice-text">Pre hasičov a záchranné zložky. Zobrazí ľudí vo vašom kraji.</span>
-        <span class="choice-link">Prihlásiť sa <span data-icon="arrowRight"></span></span>
+        <span class="choice-link">Otvoriť demo <span data-icon="arrowRight"></span></span>
       </button>
 
       <a class="choice" href="/register">
@@ -37,34 +42,42 @@
     </div>
   </main>
 
-  <footer class="site-footer">Prototyp projektu dyaZ · všetky zobrazené údaje sú vymyslené</footer>
+  <footer class="site-footer">dyaz – satelitný SOS náramok · prototyp z Ideathonu UNIZA 2026 · všetky údaje sú vymyslené</footer>
 
   <div class="modal-backdrop" id="login-modal">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="login-title">
       <div class="modal-header">
         <div>
-          <h2 id="login-title">Prihlásenie záchranára</h2>
-          <p>Účet vám pridelí koordinátor zásahu.</p>
+          <h2 id="login-title">Demo pre záchranárov</h2>
+          <p>Vyberte kraj, v ktorom zasahujete.</p>
         </div>
         <button class="button button-ghost button-icon" type="button" id="close-login" aria-label="Zavrieť"><span data-icon="close"></span></button>
       </div>
 
       <form id="login-form">
         <div class="field">
-          <label for="username">Používateľské meno</label>
-          <input class="input" id="username" name="username" autocomplete="username" maxlength="50" required>
+          <label for="kraj">Kraj</label>
+          <select class="input" id="kraj" name="kraj" required>
+            <option>Bratislavský</option>
+            <option>Trnavský</option>
+            <option>Trenčiansky</option>
+            <option>Nitriansky</option>
+            <option selected>Žilinský</option>
+            <option>Banskobystrický</option>
+            <option>Prešovský</option>
+            <option>Košický</option>
+          </select>
         </div>
-        <div class="field">
-          <label for="password">Heslo</label>
-          <input class="input" id="password" name="password" type="password" autocomplete="current-password" maxlength="200" required>
-        </div>
+        <p class="form-note">Demo bez hesla. Uvidíte vymyslených ľudí a SOS volania vo vybranom kraji. Simulácia povodne je pripravená pre Žilinský kraj.</p>
         <p class="form-error" id="login-error"></p>
-        <button class="button button-primary button-block" type="submit" id="login-button"><span data-icon="lock"></span>Prihlásiť sa</button>
+        <button class="button button-primary button-block" type="submit" id="login-button"><span data-icon="map"></span>Otvoriť mapu</button>
       </form>
     </div>
   </div>
 
-  <script src="/js/shared.js"></script>
-  <script src="/js/index.js"></script>
+  <script src="/js/demo-data.js?v=3"></script>
+  <script src="/js/demo-backend.js?v=3"></script>
+  <script src="/js/shared.js?v=3"></script>
+  <script src="/js/index.js?v=3"></script>
 </body>
 </html>

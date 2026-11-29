@@ -3,17 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Registrácia – dyaZ</title>
+  <title>Registrácia – dyaz</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
-  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/style.css?v=3">
 </head>
 <body>
+  <div class="demo-banner" role="note">
+    <span data-icon="info"></span>
+    <span class="demo-banner-message"><strong>Prototyp</strong> – nie je to skutočná záchranná služba. V núdzi volajte 112.<span class="hide-on-mobile"> · Prototype, not a real emergency service.</span></span>
+    <button class="demo-banner-reset" type="button" id="demo-reset">Obnoviť<span class="hide-on-mobile"> demo</span></button>
+  </div>
   <header class="site-header">
-    <a class="logo" href="/"><span class="logo-mark" data-icon="pin"></span>dyaZ</a>
+    <a class="logo" href="/"><span class="logo-mark" data-icon="pin"></span>dyaz</a>
     <a class="header-link" href="/"><span data-icon="arrowLeft"></span>Späť</a>
   </header>
 
@@ -131,13 +136,15 @@
       <div class="form-footer">
         <p class="form-error" id="form-error"></p>
         <button class="button button-primary button-block" type="submit" id="submit-button">Zaregistrovať sa<span data-icon="arrowRight"></span></button>
-        <p class="form-hint">Prototyp – zadávajte len vymyslené údaje.</p>
+        <p class="form-hint">Demo – nič sa nikam neodosiela, údaje zostanú len v tomto prehliadači. Zadávajte vymyslené údaje.</p>
       </div>
     </form>
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
-  <script src="/js/shared.js"></script>
-  <script src="/js/register.js"></script>
+  <script src="/js/demo-data.js?v=3"></script>
+  <script src="/js/demo-backend.js?v=3"></script>
+  <script src="/js/shared.js?v=3"></script>
+  <script src="/js/register.js?v=3"></script>
 </body>
 </html>
