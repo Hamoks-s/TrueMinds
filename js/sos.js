@@ -1,22 +1,37 @@
 const device = loadSavedDevice();
 
 const readySection = document.getElementById('sos-ready');
+const floodSection = document.getElementById('sos-flood');
 const statusSection = document.getElementById('sos-status');
 const confirmModal = document.getElementById('confirm-modal');
 
-const STATUS_CHECK_EVERY_MS = 5000;
-let statusTimer = null;
+const CHECK_EVERY_MS = 4000;
+
+let lastShownKey = null;
+let lastState = null;
+let dismissedAlertId = null;
+let askFloodQuestionAgain = false;
+let pauseUpdates = false;
+
+// ---------- Showing one section at a time ----------
+
+function showOnly(sectionToShow) {
+  for (const section of [readySection, floodSection, statusSection]) {
+    section.classList.toggle('hidden', section !== sectionToShow);
+  }
+}
 
 function showReady() {
-  stopCheckingStatus();
-  statusSection.classList.add('hidden');
-  readySection.classList.remove('hidden');
+  showOnly(readySection);
 }
 
 function showCard(html) {
-  readySection.classList.add('hidden');
-  statusSection.classList.remove('hidden');
   statusSection.innerHTML = html;
+  showOnly(statusSection);
+}
+
+function currentTime() {
+  return new Date().toLocaleTimeString('sk-SK', { hour: '2-digit', minute: '2-digit' });
 }
 
 function stepHtml(text, isDone) {
@@ -35,11 +50,13 @@ function rescuerCountText(count) {
   return `${count} záchranárov prevzalo vaše volanie.`;
 }
 
+// ---------- SOS progress cards ----------
+
 function showSending() {
   showCard(`
     <div class="status-icon waiting"><div class="spinner"></div></div>
     <h2>Odosielam SOS…</h2>
-    <p>Zisťujem vašu polohu a posielam ju záchranárom.</p>
+    <p>Posielam vašu polohu záchranárom.</p>
   `);
 }
 
@@ -54,7 +71,7 @@ function showError(message) {
   document.getElementById('retry-button').addEventListener('click', sendSos);
 }
 
-function showStatus(status) {
+function showSosProgress(status) {
   const calledAt = formatTime(status.calledTime);
 
   if (status.state === 'helped') {
@@ -63,13 +80,17 @@ function showStatus(status) {
       <h2>Ste v bezpečí</h2>
       <p>Záchranári vás označili ako zachráneného.</p>
       <div class="status-steps">
-        ${stepHtml(`SOS prijaté o ${calledAt}`, true)}
+        ${stepHtml(`Upozornenie prijaté o ${calledAt}`, true)}
         ${stepHtml('Záchranár prevzal volanie', true)}
         ${stepHtml('Ste v bezpečí', true)}
       </div>
       <button class="button button-secondary button-block" type="button" id="back-button">Späť</button>
     `);
-    document.getElementById('back-button').addEventListener('click', showReady);
+    document.getElementById('back-button').addEventListener('click', () => {
+      dismissedAlertId = status.alertId;
+      lastShownKey = null;
+      refresh();
+    });
     return;
   }
 
@@ -99,51 +120,97 @@ function showStatus(status) {
   `);
 }
 
-function getCurrentPosition() {
-  return new Promise((resolve) => {
-    if (!navigator.geolocation) {
-      resolve(null);
-      return;
+// ---------- Flood warning on the band ----------
+
+function bandScreenHtml(status) {
+  if (status.answer === 'need_help' && !askFloodQuestionAgain) {
+    let text = 'Záchranári vedia, že potrebujete pomoc.';
+    if (status.helperCount > 0) {
+      text = rescuerCountText(status.helperCount);
     }
-    navigator.geolocation.getCurrentPosition(
-      (position) => resolve({ lat: position.coords.latitude, lon: position.coords.longitude }),
-      () => resolve(null),
-      { enableHighAccuracy: true, timeout: 10000, maximumAge: 30000 }
-    );
-  });
+    return `
+      <span class="band-icon orange">${icon('users')}</span>
+      <p class="band-title">Pomoc je informovaná</p>
+      <p class="band-text">${text}</p>
+      <button class="band-button red" type="button" data-answer="sos">SOS – ohrozenie</button>`;
+  }
+
+  if (status.answer === 'safe' && !askFloodQuestionAgain) {
+    return `
+      <span class="band-icon green">${icon('check')}</span>
+      <p class="band-title">Ďakujeme</p>
+      <p class="band-text">Záchranári vedia, že ste v bezpečí.</p>
+      <button class="band-button outline" type="button" data-answer="ask-again">Predsa potrebujem pomoc</button>`;
+  }
+
+  return `
+    <span class="band-icon orange">${icon('alert')}</span>
+    <p class="band-title">Hrozí povodeň!</p>
+    <p class="band-text">Potrebujete pomoc?</p>
+    <button class="band-button green" type="button" data-answer="safe">Som v bezpečí</button>
+    <button class="band-button orange" type="button" data-answer="need_help">Potrebujem pomoc</button>
+    <button class="band-button red" type="button" data-answer="sos">SOS – ohrozenie</button>`;
 }
 
-async function sendSos() {
-  showSending();
+function showFloodWarning(status) {
+  floodSection.innerHTML = `
+    <div class="band">
+      <div class="band-screen">
+        <div class="band-top"><span id="band-clock">${currentTime()}</span><span class="band-battery"></span></div>
+        ${bandScreenHtml(status)}
+      </div>
+    </div>
+    <div class="flood-caption">
+      <h2>Upozornenie na povodeň</h2>
+      <p>Vaša adresa je v oblasti, ktorú ohrozuje povodeň. Takto by sa otázka zobrazila na displeji náramku.</p>
+    </div>`;
+  showOnly(floodSection);
+}
 
-  // If there is no location, the server uses the registered home address.
-  const position = await getCurrentPosition();
+floodSection.addEventListener('click', (event) => {
+  const button = event.target.closest('[data-answer]');
+  if (button) {
+    answerFloodWarning(button.dataset.answer, button);
+  }
+});
 
+async function answerFloodWarning(answer, button) {
+  if (answer === 'sos') {
+    openConfirm();
+    return;
+  }
+
+  if (answer === 'ask-again') {
+    askFloodQuestionAgain = true;
+    lastShownKey = null;
+    refresh();
+    return;
+  }
+
+  button.disabled = true;
   try {
-    const result = await postJson('/api/sos', {
+    await postJson('/api/sos/answer', {
       deviceId: device.deviceId,
       deviceToken: device.deviceToken,
-      lat: position ? position.lat : null,
-      lon: position ? position.lon : null,
+      answer,
     });
-    showStatus({ state: 'sent', calledTime: result.receivedAt, helperCount: 0 });
-    startCheckingStatus();
+    askFloodQuestionAgain = false;
+    lastShownKey = null;
+    refresh();
   } catch (error) {
-    showError(error.message);
+    showToast(error.message, 'danger');
+    button.disabled = false;
   }
 }
 
+// ---------- Talking to the server ----------
+
 async function checkStatus() {
   try {
-    const status = await postJson('/api/sos/status', {
+    return await postJson('/api/sos/status', {
       deviceId: device.deviceId,
       deviceToken: device.deviceToken,
     });
-
-    if (status.state === 'helped') {
-      stopCheckingStatus();
-    }
-    return status;
   } catch (error) {
     if (error.status === 401) {
       forgetDevice();
@@ -153,22 +220,66 @@ async function checkStatus() {
   }
 }
 
-function startCheckingStatus() {
-  stopCheckingStatus();
-  statusTimer = setInterval(async () => {
-    const status = await checkStatus();
-    if (status && status.state !== 'none') {
-      showStatus(status);
+function showStatus(status) {
+  if (status.state === 'flood') {
+    const floodJustStarted = lastState !== 'flood';
+    if (floodJustStarted && navigator.vibrate) {
+      navigator.vibrate([300, 150, 300]);
     }
-  }, STATUS_CHECK_EVERY_MS);
+    showFloodWarning(status);
+  } else if (status.state === 'sent' || status.state === 'helping') {
+    showSosProgress(status);
+  } else if (status.state === 'helped' && status.alertId !== dismissedAlertId) {
+    showSosProgress(status);
+  } else {
+    showReady();
+  }
+
+  if (status.state !== 'flood') {
+    askFloodQuestionAgain = false;
+  }
+  lastState = status.state;
 }
 
-function stopCheckingStatus() {
-  if (statusTimer) {
-    clearInterval(statusTimer);
-    statusTimer = null;
+// Asks the server every few seconds and redraws only when something changed,
+// so animations don't restart all the time.
+async function refresh() {
+  if (pauseUpdates) {
+    return;
+  }
+
+  const status = await checkStatus();
+  if (!status) {
+    return;
+  }
+
+  const key = [status.state, status.alertId, status.answer, status.helperCount, askFloodQuestionAgain, dismissedAlertId].join('|');
+  if (key === lastShownKey) {
+    return;
+  }
+  lastShownKey = key;
+  showStatus(status);
+}
+
+async function sendSos() {
+  pauseUpdates = true;
+  showSending();
+
+  try {
+    // Prototype: the server uses the registered home position.
+    await postJson('/api/sos', {
+      deviceId: device.deviceId,
+      deviceToken: device.deviceToken,
+    });
+    pauseUpdates = false;
+    lastShownKey = null;
+    refresh();
+  } catch (error) {
+    showError(error.message);
   }
 }
+
+// ---------- Confirm dialog ----------
 
 function openConfirm() {
   confirmModal.classList.add('visible');
@@ -177,6 +288,8 @@ function openConfirm() {
 function closeConfirm() {
   confirmModal.classList.remove('visible');
 }
+
+// ---------- Start ----------
 
 async function start() {
   if (!device) {
@@ -208,12 +321,21 @@ async function start() {
     }
   });
 
-  // If an SOS is already running (for example after a page refresh), show its progress.
-  const status = await checkStatus();
-  if (status && (status.state === 'sent' || status.state === 'helping')) {
-    showStatus(status);
-    startCheckingStatus();
+  // An old "you are safe" message should not show up again after a page refresh.
+  const firstStatus = await checkStatus();
+  if (firstStatus && firstStatus.state === 'helped') {
+    dismissedAlertId = firstStatus.alertId;
   }
+
+  await refresh();
+  setInterval(refresh, CHECK_EVERY_MS);
+
+  setInterval(() => {
+    const clock = document.getElementById('band-clock');
+    if (clock) {
+      clock.textContent = currentTime();
+    }
+  }, 10000);
 }
 
 start();
