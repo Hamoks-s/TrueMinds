@@ -153,7 +153,7 @@ form.addEventListener('submit', async (event) => {
       deviceToken: result.deviceToken,
       name: result.name,
     });
-    window.location.href = '/sos';
+    window.location.href = '/sos.html';
   } catch (error) {
     formError.textContent = error.message;
     submitButton.disabled = false;

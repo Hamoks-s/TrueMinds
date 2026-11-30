@@ -38,7 +38,7 @@ loginForm.addEventListener('submit', async (event) => {
 
   try {
     await postJson('/api/login', { kraj: krajSelect.value });
-    window.location.href = '/map';
+    window.location.href = '/map.html';
   } catch (error) {
     loginError.textContent = error.message;
     loginButton.disabled = false;
