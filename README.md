@@ -1,6 +1,6 @@
-# dyaz – static demo
+# DyaZ – static demo
 
-dyaz – satellite SOS bracelet (Ideathon UNIZA 2026).
+DyaZ – satellite SOS bracelet (Ideathon UNIZA 2026).
 This is the public, **static** version of our hackathon prototype. There is no server and no database:
 `js/demo-backend.js` answers the same requests the real Node/Express backend did, with the same data,
 and keeps every change in the visitor's own browser (localStorage). Nothing is sent anywhere.
