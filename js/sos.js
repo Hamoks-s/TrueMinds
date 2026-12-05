@@ -132,7 +132,7 @@ function bandScreenHtml(status) {
       <span class="band-icon orange">${icon('users')}</span>
       <p class="band-title">Pomoc je informovaná</p>
       <p class="band-text">${text}</p>
-      <button class="band-button red" type="button" data-answer="sos">SOS – ohrozenie</button>`;
+      <button class="band-button red" type="button" data-answer="sos">SOS - ohrozenie</button>`;
   }
 
   if (status.answer === 'safe' && !askFloodQuestionAgain) {
@@ -149,7 +149,7 @@ function bandScreenHtml(status) {
     <p class="band-text">Potrebujete pomoc?</p>
     <button class="band-button green" type="button" data-answer="safe">Som v bezpečí</button>
     <button class="band-button orange" type="button" data-answer="need_help">Potrebujem pomoc</button>
-    <button class="band-button red" type="button" data-answer="sos">SOS – ohrozenie</button>`;
+    <button class="band-button red" type="button" data-answer="sos">SOS - ohrozenie</button>`;
 }
 
 function showFloodWarning(status) {

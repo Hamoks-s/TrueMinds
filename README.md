@@ -1,6 +1,6 @@
-# dyaz – static demo
+# dyaz - static demo
 
-dyaz – satellite SOS bracelet (Ideathon UNIZA 2026).
+dyaz - satellite SOS bracelet (Ideathon UNIZA 2026).
 This is the public, **static** version of our hackathon prototype. There is no server and no database:
 `js/demo-backend.js` answers the same requests the real Node/Express backend did, with the same data,
 and keeps every change in the visitor's own browser (localStorage). Nothing is sent anywhere.
@@ -10,7 +10,7 @@ and keeps every change in the visitor's own browser (localStorage). Nothing is s
 | URL         | What |
 |-------------|------|
 | `/`         | landing page, open the responder demo or register |
-| `/map`      | responder map – pick a kraj, no password |
+| `/map`      | responder map - pick a kraj, no password |
 | `/register` | registration with a map to pick the home location |
 | `/sos`      | SOS button and the flood question on the band |
 
@@ -31,4 +31,4 @@ js/shared.js         helpers; sendRequest() now asks demo-backend.js instead of 
 js/index.js, register.js, sos.js, map.js   page code (unchanged apart from the demo login)
 ```
 
-All people, names, phone numbers and calls are invented. This is not an emergency service – in an emergency call 112.
+All people, names, phone numbers and calls are invented. This is not an emergency service - in an emergency call 112.

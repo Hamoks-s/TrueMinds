@@ -91,7 +91,7 @@ const DEMO_ALERTS = [
 ];
 
 // Sample flood area along the Váh around Žilina, same shape as the real backend used.
-const DEMO_FLOOD_NAME = 'Povodeň – rieka Váh, Žilina (simulácia)';
+const DEMO_FLOOD_NAME = 'Povodeň - rieka Váh, Žilina (simulácia)';
 const DEMO_FLOOD_AREA = [
   [49.1820, 18.8650],
   [49.2120, 18.8350],
